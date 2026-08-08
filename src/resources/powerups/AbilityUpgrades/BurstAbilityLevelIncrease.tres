@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityUpgrade" format=3 uid="uid://c8fn156qxuoig"]
+
+[ext_resource type="Script" uid="uid://bfalrm4ls11yw" path="res://src/resources/powerups/AbilityUpgrade.cs" id="1_nlpoa"]
+
+[resource]
+script = ExtResource("1_nlpoa")
+AbilityName = "Burst"
+PropertyChangeString = "ProjectileAmountLevel:1"
+Description = "Increase projectiles in Burst Attack"
+Title = "Burst Attack ++"
+metadata/_custom_type_script = "uid://bfalrm4ls11yw"

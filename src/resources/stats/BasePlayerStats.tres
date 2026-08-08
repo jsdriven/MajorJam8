@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PlayerStats" format=3 uid="uid://bb8arm2gjinox"]
+
+[ext_resource type="Script" uid="uid://d35kcu7wpt205" path="res://src/gameplay/PlayerStats.cs" id="1_klp13"]
+
+[sub_resource type="Curve" id="Curve_wj878"]
+_limits = [0.0, 1000.0, 0.0, 100.0]
+_data = [Vector2(0, 0), 0.0, 6.6708336, 0, 0, Vector2(100, 1000), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_klp13")
+NextLevelCurve = SubResource("Curve_wj878")
+BaseAttackSpeed = 60.0
+AttackDamage = 1.0
+MaxHealth = 10.0
+metadata/_custom_type_script = "uid://d35kcu7wpt205"

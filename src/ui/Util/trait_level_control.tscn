@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cyc3abtv3u2xv"]
+
+[ext_resource type="Script" uid="uid://47hjqhs14nbx" path="res://src/ui/Util/TraitLevelControl.cs" id="1_urk5o"]
+[ext_resource type="PackedScene" uid="uid://dtvtk8mxv58a7" path="res://src/ui/Util/floating_text_container.tscn" id="2_0u1uy"]
+[ext_resource type="Script" uid="uid://blme8t708loum" path="res://src/ui/Buttons/ButtonSoundEffect.cs" id="3_ajsh5"]
+
+[node name="TraitLevelControl" type="PanelContainer" unique_id=700756963]
+custom_minimum_size = Vector2(120, 160)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -80.0
+offset_right = 78.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(74, 80)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+script = ExtResource("1_urk5o")
+
+[node name="Description" parent="." unique_id=731294766 instance=ExtResource("2_0u1uy")]
+custom_maximum_size = Vector2(140, 100)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, -1)
+offset_transform_scale = Vector2(0.001, 1)
+offset_transform_visual_only = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=519673919]
+custom_minimum_size = Vector2(60, 80)
+custom_maximum_size = Vector2(100, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Trait" type="Label" parent="VBoxContainer" unique_id=1509553948]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Trait"
+horizontal_alignment = 1
+
+[node name="Level" type="Label" parent="VBoxContainer" unique_id=377311224]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Lvl. 1"
+horizontal_alignment = 1
+
+[node name="Buy" type="Button" parent="VBoxContainer" unique_id=1831083299]
+layout_mode = 2
+mouse_filter = 1
+text = "Buy"
+
+[node name="ClickSoundEffect" type="Node" parent="VBoxContainer/Buy" unique_id=1617223886]
+script = ExtResource("3_ajsh5")

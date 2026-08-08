@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AbilityUpgrade" format=3 uid="uid://bn055txl8a8ol"]
+
+[ext_resource type="Script" uid="uid://bfalrm4ls11yw" path="res://src/resources/powerups/AbilityUpgrade.cs" id="1_wpv7y"]
+
+[resource]
+script = ExtResource("1_wpv7y")
+AbilityName = "Wide"
+PropertyChangeString = "CooldownTime:10"
+Description = "Reduce Cooldown for Wide Attack"
+Title = "Wide Attack Cooldown --"
+Color = Color(0.92330724, 0.9131806, 0.9722709, 1)
+metadata/_custom_type_script = "uid://bfalrm4ls11yw"

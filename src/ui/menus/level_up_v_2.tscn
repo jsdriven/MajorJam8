@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://devss1fcwy0vu"]
+
+[ext_resource type="Script" uid="uid://cfqbf211jfxra" path="res://src/ui/menus/LevelUpV2.cs" id="1_2u5pp"]
+[ext_resource type="Texture2D" uid="uid://hhg3ngh0iu08" path="res://assets/art/LevelUpBackground.png" id="1_oeucx"]
+
+[node name="level_up_v2" type="Control" unique_id=1964517139]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2u5pp")
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1230095415]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 536.0
+texture = ExtResource("1_oeucx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1407554996]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = -57.5
+offset_right = 39.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Scrap" type="Label" parent="VBoxContainer" unique_id=1095534207]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23137255, 0.45882353, 0.5921569, 1)
+theme_override_colors/font_outline_color = Color(0.066474326, 0.17096502, 0.23161104, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 28
+text = "Scrap - 10"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="VBoxContainer" unique_id=437103874]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.17254902, 0.23137255, 1)
+theme_override_constants/outline_size = 8
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="StatTraitContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=651057189]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Attack Upgrades" type="Label" parent="VBoxContainer" unique_id=139095200]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.17254902, 0.23137255, 1)
+theme_override_constants/outline_size = 8
+text = "Attack Upgrades"
+horizontal_alignment = 1
+
+[node name="AttackTraitContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2100123382]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TraitContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=542584351]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=752909047]
+unique_name_in_owner = true
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Continue"

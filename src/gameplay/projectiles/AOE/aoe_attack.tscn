@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b685066vbd0iw"]
+
+[ext_resource type="Script" uid="uid://bicwcl4vhnxce" path="res://src/gameplay/projectiles/AOE/BasicAOEAttack.cs" id="1_u1yae"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ma75d"]
+radius = 64.0
+
+[node name="aoe_attack" type="Area2D" unique_id=1714570643]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_u1yae")
+AttackDamage = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=810471838]
+shape = SubResource("CircleShape2D_ma75d")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1550531876]
+scale = Vector2(2, 2)
+color = Color(1, 0.30588236, 1, 0.44705883)
+polygon = PackedVector2Array(-8, 32, 8, 32, 24, 24, 32, 8, 32, -8, 24, -24, 8, -32, -8, -32, -24, -24, -32, -8, -32, 8, -24, 24)

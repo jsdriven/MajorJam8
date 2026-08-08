@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityUpgrade" format=3 uid="uid://cpe06xw1srdpx"]
+
+[ext_resource type="Script" uid="uid://bfalrm4ls11yw" path="res://src/resources/powerups/AbilityUpgrade.cs" id="1_663v6"]
+
+[resource]
+script = ExtResource("1_663v6")
+AbilityName = "AOE"
+PropertyChangeString = "CooldownTime:10"
+Description = "Reduce Cooldown for AOE Attack"
+Title = "AOE Attack Cooldown --"
+metadata/_custom_type_script = "uid://bfalrm4ls11yw"

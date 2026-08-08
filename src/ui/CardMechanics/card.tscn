@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b31m38250ekfn"]
+
+[ext_resource type="Script" uid="uid://dojj6aeuhjndu" path="res://src/ui/CardMechanics/Card.cs" id="1_se8i0"]
+[ext_resource type="Texture2D" uid="uid://hhcjclh2mh5i" path="res://assets/art/Card.png" id="2_23fyk"]
+
+[sub_resource type="SystemFont" id="SystemFont_lq3kx"]
+font_names = PackedStringArray("Orbitron")
+font_weight = 800
+
+[sub_resource type="LabelSettings" id="LabelSettings_ma75d"]
+font = SubResource("SystemFont_lq3kx")
+font_color = Color(0.3529412, 0.7254902, 0.65882355, 1)
+outline_size = 10
+outline_color = Color(0.1764706, 0.105882354, 0, 1)
+
+[node name="Card" type="PanelContainer" unique_id=1005343540]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -128.0
+offset_right = 96.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+script = ExtResource("1_se8i0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1726999029]
+custom_minimum_size = Vector2(192, 256)
+custom_maximum_size = Vector2(192, 256)
+layout_mode = 2
+color = Color(0.31764707, 0.18039216, 1, 1)
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=1144215131]
+layout_mode = 2
+texture = ExtResource("2_23fyk")
+
+[node name="Label" type="Label" parent="." unique_id=550243255]
+custom_maximum_size = Vector2(120, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "This is a description to test the text."
+label_settings = SubResource("LabelSettings_ma75d")
+horizontal_alignment = 1
+autowrap_mode = 3

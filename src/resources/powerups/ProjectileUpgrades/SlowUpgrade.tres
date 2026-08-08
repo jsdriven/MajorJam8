@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProjectileModifierUpgrade" format=3 uid="uid://cevfy33cj0lyn"]
+
+[ext_resource type="Script" uid="uid://cwtygs7i0cbh" path="res://src/resources/powerups/ProjectileModifierUpgrade.cs" id="1_6o8l4"]
+[ext_resource type="Resource" uid="uid://d1e7rky84x33p" path="res://src/resources/ProjectileModifiers/slow_basic.tres" id="1_8owpu"]
+
+[resource]
+script = ExtResource("1_6o8l4")
+AbilityName = "basicattack"
+projectileModifier = ExtResource("1_8owpu")
+Description = "Basic Attack Slows Enemies"
+Title = "Attack Slow"
+metadata/_custom_type_script = "uid://cwtygs7i0cbh"
