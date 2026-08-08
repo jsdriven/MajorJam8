@@ -1,0 +1,255 @@
+[gd_scene format=3 uid="uid://dxfmh1tpgpxd5"]
+
+[ext_resource type="PackedScene" uid="uid://cronk6tu3dj3c" path="res://src/gameplay/player.tscn" id="1_fhehe"]
+[ext_resource type="Script" uid="uid://cpl7gxgb6u5ui" path="res://src/core/maingame/LevelManager.cs" id="1_mhoq5"]
+[ext_resource type="PackedScene" uid="uid://b0p3j3hdtbfs3" path="res://src/gameplay/objects/spawner.tscn" id="2_mlkw3"]
+[ext_resource type="PackedScene" uid="uid://b5xbal4seys1u" path="res://src/gameplay/enemies/basic_enemy.tscn" id="3_3j58l"]
+[ext_resource type="Script" uid="uid://c070cs4viq2h" path="res://src/gameplay/abilities/ProjectileAbility.cs" id="3_s7v1m"]
+[ext_resource type="Script" uid="uid://d35kcu7wpt205" path="res://src/gameplay/PlayerStats.cs" id="3_t1l81"]
+[ext_resource type="PackedScene" uid="uid://dcdtult5jy2fj" path="res://src/gameplay/objects/spawn_coordinator.tscn" id="3_ykpqc"]
+[ext_resource type="PackedScene" uid="uid://csnwseml0ob5y" path="res://src/gameplay/projectiles/wide_attack.tscn" id="4_yhcm7"]
+[ext_resource type="Script" uid="uid://by1bo1s83t8gi" path="res://src/gameplay/abilities/AOEAbility.cs" id="5_ugvhj"]
+[ext_resource type="PackedScene" uid="uid://b685066vbd0iw" path="res://src/gameplay/projectiles/AOE/aoe_attack.tscn" id="6_wnlkm"]
+[ext_resource type="Script" uid="uid://d04x6vhc1ivm3" path="res://src/ui/GlobalIntDisplay.cs" id="7_hwunh"]
+[ext_resource type="Script" uid="uid://p6aw6sn2ji1m" path="res://src/ui/StatBar.cs" id="7_mqf0y"]
+[ext_resource type="PackedScene" uid="uid://c48lyiin2jsoi" path="res://src/Utilities/stat_debug.tscn" id="7_s7v1m"]
+[ext_resource type="Script" uid="uid://jtmigppkxlak" path="res://src/gameplay/abilities/UltimateAbility.cs" id="7_wnlkm"]
+[ext_resource type="PackedScene" uid="uid://bt3d72r267rw2" path="res://src/gameplay/projectiles/basic_attack.tscn" id="8_na0wn"]
+[ext_resource type="PackedScene" uid="uid://kvwdfvavdmjr" path="res://src/ui/ability_ui.tscn" id="11_yhcm7"]
+
+[sub_resource type="Curve" id="Curve_se8i0"]
+_limits = [0.0, 230.0, 0.0, 100.0]
+_data = [Vector2(0, 0), 0.0, 2.3781533, 0, 1, Vector2(100, 230), 2.27481, 2.6436782, 1, 1]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_mqf0y"]
+_limits = [0.0, 20.0, 0.0, 100.0]
+_data = [Vector2(0, 0), 0.0, 0.1058801, 0, 0, Vector2(49.6875, 12.398375), 0.038259167, 0.038259167, 0, 0, Vector2(100, 20), 0.4645761, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_wj878"]
+_limits = [0.0, 1000.0, 0.0, 100.0]
+_data = [Vector2(0, 0), 0.0, 6.6708336, 0, 0, Vector2(100, 1000), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_t1l81"]
+resource_local_to_scene = true
+script = ExtResource("3_t1l81")
+NextLevelCurve = SubResource("Curve_wj878")
+BaseAttackSpeed = 60.0
+AttackDamage = 1.0
+MaxHealth = 10.0
+metadata/_custom_type_script = "uid://d35kcu7wpt205"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ov53n"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8, 0.8, 0.105882354, 1)
+border_blend = true
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_raruu"]
+bg_color = Color(0.8666667, 0.8117647, 0, 0.59607846)
+border_color = Color(0.93333334, 0.85490197, 0.45882353, 1)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xo6or"]
+bg_color = Color(0.41568628, 1, 0.6, 0.7411765)
+
+[node name="MainGame" type="Node2D" unique_id=1677378079 node_paths=PackedStringArray("SpawnManager")]
+script = ExtResource("1_mhoq5")
+SpawnManager = NodePath("SpawnCoordinator")
+SpawnRateCurve = SubResource("Curve_se8i0")
+SpawnAmountCurve = SubResource("Curve_mqf0y")
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=886298339]
+position = Vector2(480, 256)
+
+[node name="Player" parent="." unique_id=409023800 node_paths=PackedStringArray("ProjectileParent") instance=ExtResource("1_fhehe")]
+position = Vector2(480, 256)
+stats = SubResource("Resource_t1l81")
+ProjectileParent = NodePath("../Projectiles")
+
+[node name="Abilities" type="Node" parent="Player" unique_id=1758526952]
+
+[node name="WideAttack" type="Node" parent="Player/Abilities" unique_id=1284140921]
+script = ExtResource("3_s7v1m")
+Projectile = ExtResource("4_yhcm7")
+AbilityName = "Wide"
+CoooldownTime = 180.0
+
+[node name="AOEAttack" type="Node" parent="Player/Abilities" unique_id=1431793237]
+script = ExtResource("5_ugvhj")
+AOEProjectile = ExtResource("6_wnlkm")
+Duration = 2.0
+AbilityName = "AOE"
+CoooldownTime = 180.0
+
+[node name="BurstAttack" type="Node" parent="Player/Abilities" unique_id=433945215]
+script = ExtResource("7_wnlkm")
+Projectile = ExtResource("8_na0wn")
+AbilityName = "Burst"
+CoooldownTime = 180.0
+
+[node name="SpawnCoordinator" parent="." unique_id=328886447 instance=ExtResource("3_ykpqc")]
+PlayerPos = Vector2(448, 256)
+
+[node name="Spawner4" parent="SpawnCoordinator" unique_id=1065241475 instance=ExtResource("2_mlkw3")]
+position = Vector2(456, -24)
+enemyScene = ExtResource("3_3j58l")
+
+[node name="Spawner3" parent="SpawnCoordinator" unique_id=1666769150 instance=ExtResource("2_mlkw3")]
+position = Vector2(-40, 256)
+enemyScene = ExtResource("3_3j58l")
+
+[node name="Spawner2" parent="SpawnCoordinator" unique_id=861037767 instance=ExtResource("2_mlkw3")]
+position = Vector2(448, 584)
+enemyScene = ExtResource("3_3j58l")
+
+[node name="Spawner" parent="SpawnCoordinator" unique_id=538385876 instance=ExtResource("2_mlkw3")]
+position = Vector2(976, 256)
+enemyScene = ExtResource("3_3j58l")
+
+[node name="HUD" type="Control" parent="." unique_id=598892572]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StatDebug" parent="HUD" unique_id=1107882632 node_paths=PackedStringArray("player") instance=ExtResource("7_s7v1m")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 796.0
+offset_top = 376.0
+offset_right = 796.0
+offset_bottom = 376.0
+grow_horizontal = 2
+scale = Vector2(0.75, 0.75)
+player = NodePath("../../Player")
+
+[node name="SpecialBar" type="ProgressBar" parent="HUD" unique_id=1298780779]
+visible = false
+layout_mode = 0
+offset_left = 208.0
+offset_top = 456.0
+offset_right = 712.0
+offset_bottom = 483.0
+show_percentage = false
+
+[node name="XPBar" type="ProgressBar" parent="HUD" unique_id=54275038 node_paths=PackedStringArray("player")]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 496.0
+offset_right = 936.0
+offset_bottom = 523.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ov53n")
+theme_override_styles/fill = SubResource("StyleBoxFlat_raruu")
+show_percentage = false
+script = ExtResource("7_mqf0y")
+player = NodePath("../../Player")
+CurrentStatName = "currentxp"
+MaxStatName = "maxxp"
+ResetValueOnIncrease = true
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=675065054 node_paths=PackedStringArray("player")]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 464.0
+offset_right = 808.0
+offset_bottom = 491.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_xo6or")
+show_percentage = false
+script = ExtResource("7_mqf0y")
+player = NodePath("../../Player")
+CurrentStatName = "currenthealth"
+MaxStatName = "maxhealth"
+updateSpeed = 0.0
+
+[node name="AbilityUI" parent="HUD" unique_id=106152523 node_paths=PackedStringArray("skillNode") instance=ExtResource("11_yhcm7")]
+visible = false
+layout_mode = 0
+offset_left = 336.0
+offset_top = 440.0
+offset_right = 376.0
+offset_bottom = 480.0
+skillNode = NodePath("../../Player/Abilities/WideAttack")
+
+[node name="AbilityUI2" parent="HUD" unique_id=359252052 node_paths=PackedStringArray("skillNode") instance=ExtResource("11_yhcm7")]
+visible = false
+layout_mode = 0
+offset_left = 400.0
+offset_top = 440.0
+offset_right = 440.0
+offset_bottom = 480.0
+skillNode = NodePath("../../Player/Abilities/AOEAttack")
+
+[node name="AbilityUI3" parent="HUD" unique_id=257888264 node_paths=PackedStringArray("skillNode") instance=ExtResource("11_yhcm7")]
+visible = false
+layout_mode = 0
+offset_left = 464.0
+offset_top = 440.0
+offset_right = 504.0
+offset_bottom = 480.0
+skillNode = NodePath("../../Player/Abilities/BurstAttack")
+
+[node name="Label" type="Label" parent="HUD" unique_id=305472290]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 16.0
+offset_right = 920.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+script = ExtResource("7_hwunh")
+VarName = "level"
+
+[node name="Label2" type="Label" parent="HUD" unique_id=772750851]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 48.0
+offset_right = 920.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+script = ExtResource("7_hwunh")
+VarName = "ScrapTotal"
+
+[node name="Label3" type="Label" parent="HUD" unique_id=1359587587]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 16.0
+offset_right = 852.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 24
+text = "Level"
+
+[node name="Label4" type="Label" parent="HUD" unique_id=950063563]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 48.0
+offset_right = 856.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 24
+text = "Scrap"
+
+[node name="StateMachine" type="Node" parent="." unique_id=759242254]
+
+[node name="START" type="Node" parent="StateMachine" unique_id=188441792]
+
+[node name="PLAY" type="Node" parent="StateMachine" unique_id=2030585508]
+
+[node name="PAUSE" type="Node" parent="StateMachine" unique_id=1743528871]

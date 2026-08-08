@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GameStatUpgrade" format=3 uid="uid://dmg50kqifdfjx"]
+
+[ext_resource type="Script" uid="uid://bhvqy0y47b1d3" path="res://src/resources/powerups/GameStatUpgrade.cs" id="1_re633"]
+
+[resource]
+script = ExtResource("1_re633")
+StatName = "spawnrate"
+ChangeAmount = -0.1
+Description = "Increase Spawn Rate"
+Title = "Spawn Rate ++"
+metadata/_custom_type_script = "uid://bhvqy0y47b1d3"

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dtvtk8mxv58a7"]
+
+[ext_resource type="Script" uid="uid://gss4l6m4fum1" path="res://src/ui/Util/FloatingTextContainer.cs" id="1_p1eyt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ma75d"]
+bg_color = Color(0.86467505, 0.86467516, 0.864675, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.014275214, 0.014275223, 0.014275194, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_0u1uy"]
+font_names = PackedStringArray("Orbitron")
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+
+[node name="FloatingTextContainer" type="PanelContainer" unique_id=731294766]
+custom_minimum_size = Vector2(140, 100)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ma75d")
+script = ExtResource("1_p1eyt")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=137373972]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Content" type="Label" parent="MarginContainer" unique_id=549976446]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_0u1uy")
+theme_override_font_sizes/font_size = 16
+text = "This is a description"
+horizontal_alignment = 1
+autowrap_mode = 2

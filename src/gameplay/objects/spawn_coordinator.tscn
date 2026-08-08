@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dcdtult5jy2fj"]
+
+[ext_resource type="Script" uid="uid://dng7ocvo52diq" path="res://src/gameplay/objects/SpawnCoordinator.cs" id="1_k0aia"]
+
+[sub_resource type="Curve" id="Curve_klp13"]
+_limits = [0.0, 50.0, 0.0, 100.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 1, Vector2(5, 0), 0.0, 0.5263158, 1, 1, Vector2(100, 50), 0.5263158, 0.0, 1, 0]
+point_count = 3
+
+[node name="SpawnCoordinator" type="Node2D" unique_id=328886447]
+script = ExtResource("1_k0aia")
+EnemyStrengthCurve = SubResource("Curve_klp13")

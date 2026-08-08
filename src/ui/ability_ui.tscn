@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://kvwdfvavdmjr"]
+
+[ext_resource type="Script" uid="uid://dyccbaj4umwj" path="res://src/ui/AbilityUi.cs" id="1_mpduy"]
+
+[node name="AbilityUI" type="Control" unique_id=106152523]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_mpduy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2027013430]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0.039215688, 1, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=679859458]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 79.60234
+offset_bottom = 48.0
+rotation = -1.5707964
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=447262923]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1

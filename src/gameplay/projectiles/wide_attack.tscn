@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://csnwseml0ob5y"]
+
+[ext_resource type="Script" uid="uid://bfbrhbhy8vse0" path="res://src/gameplay/projectiles/WideAttack.cs" id="1_3ijq8"]
+
+[node name="WideAttack" type="Area2D" unique_id=618278119]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_3ijq8")
+Speed = 500.0
+AttackDamage = 1.0
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1627221841]
+color = Color(0.14848354, 0.8526273, 0.8519459, 1)
+polygon = PackedVector2Array(0, -32, 16, 0, 0, 32)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1025961088]
+position = Vector2(-0.5, 0)
+polygon = PackedVector2Array(0.5, 32, 16.5, 0, 0.5, -32)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1415356464]
+rect = Rect2(-1, -32, 17, 64)

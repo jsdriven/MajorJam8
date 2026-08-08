@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProjectileModifierUpgrade" format=3 uid="uid://hnasfs70frf4"]
+
+[ext_resource type="Script" uid="uid://cwtygs7i0cbh" path="res://src/resources/powerups/ProjectileModifierUpgrade.cs" id="1_63wro"]
+[ext_resource type="Resource" uid="uid://bmn8mc4mpylgg" path="res://src/resources/ProjectileModifiers/poison_basic.tres" id="1_fsq03"]
+
+[resource]
+script = ExtResource("1_63wro")
+AbilityName = "basicattack"
+projectileModifier = ExtResource("1_fsq03")
+Description = "Basic Attacks apply poison damage"
+Title = "basic poison"
+metadata/_custom_type_script = "uid://cwtygs7i0cbh"

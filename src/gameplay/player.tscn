@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cronk6tu3dj3c"]
+
+[ext_resource type="Script" uid="uid://n5fm7qgxlydk" path="res://src/gameplay/Player.cs" id="1_i2etr"]
+[ext_resource type="Script" uid="uid://c3jph4r6c3kd4" path="res://src/core/components/StateMachine.cs" id="2_4j6do"]
+[ext_resource type="Resource" uid="uid://bb8arm2gjinox" path="res://src/resources/stats/BasePlayerStats.tres" id="2_g87yn"]
+[ext_resource type="Texture2D" uid="uid://dwvytpqx3xwb2" path="res://assets/art/SpaceShip.png" id="3_1yboc"]
+[ext_resource type="Script" uid="uid://bnl251k6ksjgk" path="res://src/gameplay/states/player/Attack.cs" id="3_jr2b5"]
+[ext_resource type="Script" uid="uid://do8slerpd151v" path="res://src/gameplay/states/player/Idle.cs" id="3_oyjl1"]
+[ext_resource type="Script" uid="uid://cbw6vtsqobk3x" path="res://src/gameplay/states/player/Death.cs" id="4_lvs0i"]
+
+[node name="Player" type="CharacterBody2D" unique_id=113182943 node_paths=PackedStringArray("aimPoint")]
+script = ExtResource("1_i2etr")
+aimPoint = NodePath("Marker2D")
+stats = ExtResource("2_g87yn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1203048299]
+texture_filter = 1
+rotation = 1.5707964
+texture = ExtResource("3_1yboc")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1235101623]
+rotation = 1.5707964
+polygon = PackedVector2Array(-16, 24, -16, 0, 0, -24, 16, 0, 16, 24)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1284820301]
+visible = false
+color = Color(0.023529412, 1, 1, 1)
+polygon = PackedVector2Array(-16, 16, 16, 16, 16, -16, -16, -16)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1239913032]
+position = Vector2(20, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="Marker2D" unique_id=2009527362]
+visible = false
+polygon = PackedVector2Array(-8, 0, 0, 8, 8, 0, 0, -8)
+
+[node name="StateMachine" type="Node" parent="." unique_id=799811866]
+script = ExtResource("2_4j6do")
+InitialState = "IDLE"
+
+[node name="ATTACK" type="Node" parent="StateMachine" unique_id=1994526022]
+script = ExtResource("3_jr2b5")
+
+[node name="DEATH" type="Node" parent="StateMachine" unique_id=601945889]
+script = ExtResource("4_lvs0i")
+
+[node name="IDLE" type="Node" parent="StateMachine" unique_id=1035702795]
+script = ExtResource("3_oyjl1")

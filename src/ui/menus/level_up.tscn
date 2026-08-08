@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dwd4kf3k4yx8v"]
+
+[ext_resource type="Script" uid="uid://bfatkgwqdlhch" path="res://src/ui/menus/LevelUp.cs" id="1_rkbci"]
+[ext_resource type="PackedScene" uid="uid://caprgeppmbvot" path="res://src/ui/CardMechanics/card_selector.tscn" id="2_8hpl8"]
+[ext_resource type="Texture2D" uid="uid://hhg3ngh0iu08" path="res://assets/art/LevelUpBackground.png" id="2_6365i"]
+[ext_resource type="Resource" uid="uid://dpgf8iep1rwj6" path="res://src/resources/powerups/PlayerStatUpgrades/AttackDamageUpgrade.tres" id="4_aksx7"]
+[ext_resource type="Resource" uid="uid://41tln7ygxsmi" path="res://src/resources/powerups/PlayerStatUpgrades/AttackSpeedUpgrade.tres" id="5_1fh3e"]
+[ext_resource type="Resource" uid="uid://birllpw43n30q" path="res://src/resources/powerups/PlayerStatUpgrades/MaxHealthUpgrade.tres" id="6_cied4"]
+[ext_resource type="Resource" uid="uid://cpe06xw1srdpx" path="res://src/resources/powerups/AbilityUpgrades/AOEAbilityCooldown.tres" id="7_u45vp"]
+[ext_resource type="Resource" uid="uid://bldlehx4aj8tb" path="res://src/resources/powerups/AbilityUpgrades/BurstAbilityCooldown.tres" id="8_0bqdq"]
+[ext_resource type="Resource" uid="uid://c8fn156qxuoig" path="res://src/resources/powerups/AbilityUpgrades/BurstAbilityLevelIncrease.tres" id="9_jiu2t"]
+[ext_resource type="Resource" uid="uid://bn055txl8a8ol" path="res://src/resources/powerups/AbilityUpgrades/WideAbilityCooldown.tres" id="10_7ymra"]
+[ext_resource type="Resource" uid="uid://hnasfs70frf4" path="res://src/resources/powerups/ProjectileUpgrades/PoisonUpgrade.tres" id="11_cl2jv"]
+[ext_resource type="Resource" uid="uid://cevfy33cj0lyn" path="res://src/resources/powerups/ProjectileUpgrades/SlowUpgrade.tres" id="12_k2r88"]
+
+[node name="LevelUp" type="Control" unique_id=364512640 node_paths=PackedStringArray("cardSelectors")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rkbci")
+cardSelectors = [NodePath("VBoxContainer/HBoxContainer/VBoxContainer/CardSelector"), NodePath("VBoxContainer/HBoxContainer/VBoxContainer2/CardSelector")]
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1586515521]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 536.0
+texture = ExtResource("2_6365i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1152708531]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -155.5
+offset_right = 96.0
+offset_bottom = 155.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=964166103]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=223890736]
+layout_mode = 2
+
+[node name="CardSelector" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=955173858 node_paths=PackedStringArray("SpinButton", "ContinueButton") instance=ExtResource("2_8hpl8")]
+layout_mode = 2
+SpinButton = NodePath("../StatSpin")
+ContinueButton = NodePath("../../../Continue")
+powerUpOptions = Array[Object]([ExtResource("4_aksx7"), ExtResource("5_1fh3e"), ExtResource("6_cied4")])
+
+[node name="StatSpin" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1743751168]
+layout_mode = 2
+text = "Stat Power Up"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1227566746]
+layout_mode = 2
+
+[node name="CardSelector" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1732289449 node_paths=PackedStringArray("SpinButton", "ContinueButton") instance=ExtResource("2_8hpl8")]
+layout_mode = 2
+SpinButton = NodePath("../AttackSpin")
+ContinueButton = NodePath("../../../Continue")
+powerUpOptions = Array[Object]([ExtResource("7_u45vp"), ExtResource("8_0bqdq"), ExtResource("9_jiu2t"), ExtResource("10_7ymra"), ExtResource("11_cl2jv"), ExtResource("12_k2r88")])
+
+[node name="AttackSpin" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1098150420]
+layout_mode = 2
+text = "Attack Power Up"
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=743446180]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Continue"

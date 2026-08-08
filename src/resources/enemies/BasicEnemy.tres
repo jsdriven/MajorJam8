@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyResource" format=3 uid="uid://b17wjtdrq1d52"]
+
+[ext_resource type="Script" uid="uid://d0l77vikh5gt" path="res://src/resources/enemies/EnemyResource.cs" id="1_h18r5"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_h18r5")
+Speed = 50.0
+XP = 1.0
+Health = 1.0
+AttackRange = 1.0
+AttackDamage = 1.0
+metadata/_custom_type_script = "uid://d0l77vikh5gt"

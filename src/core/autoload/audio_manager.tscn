@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bqp78ianoesbu"]
+
+[ext_resource type="Script" uid="uid://78wfygcc0ycn" path="res://src/core/autoload/AudioManagerSimple.cs" id="1_g3sve"]
+[ext_resource type="AudioStream" uid="uid://c17133xtgdwbu" path="res://assets/audio/laserShoot.wav" id="1_txqog"]
+[ext_resource type="AudioStream" uid="uid://dc4e2vxqbl6ig" path="res://assets/audio/explosion.wav" id="2_g3sve"]
+[ext_resource type="AudioStream" uid="uid://cs4ytuwwidwp7" path="res://assets/audio/blipSelect.wav" id="4_xxayf"]
+[ext_resource type="AudioStream" uid="uid://cdl4c6l6hsbdp" path="res://assets/audio/cardselected.wav" id="5_xxayf"]
+[ext_resource type="AudioStream" uid="uid://wtkuydbfxlh" path="res://assets/audio/enemyHurt.wav" id="6_3e2ue"]
+[ext_resource type="AudioStream" uid="uid://dmgshbokpk5pi" path="res://assets/audio/Music/SpinToTheVoidTheme.mp3" id="7_1mn23"]
+
+[node name="AudioManager" type="Node" unique_id=958316355]
+script = ExtResource("1_g3sve")
+
+[node name="BasicAttack" type="AudioStreamPlayer" parent="." unique_id=517453733]
+stream = ExtResource("1_txqog")
+
+[node name="BasicEnemyDeath" type="AudioStreamPlayer" parent="." unique_id=603852143]
+stream = ExtResource("2_g3sve")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=2005895305]
+stream = ExtResource("4_xxayf")
+
+[node name="CardSelected" type="AudioStreamPlayer" parent="." unique_id=1782792809]
+stream = ExtResource("5_xxayf")
+
+[node name="EnemyHurt" type="AudioStreamPlayer" parent="." unique_id=1051977843]
+stream = ExtResource("6_3e2ue")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1321129185]
+stream = ExtResource("7_1mn23")
+autoplay = true
+parameters/looping = true

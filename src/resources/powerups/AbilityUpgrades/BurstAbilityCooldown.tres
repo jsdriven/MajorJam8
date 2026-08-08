@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AbilityUpgrade" format=3 uid="uid://bldlehx4aj8tb"]
+
+[ext_resource type="Script" uid="uid://bfalrm4ls11yw" path="res://src/resources/powerups/AbilityUpgrade.cs" id="1_jksya"]
+
+[resource]
+script = ExtResource("1_jksya")
+AbilityName = "Burst"
+PropertyChangeString = "CooldownTime:10"
+Description = "Reduce Cooldown for Burst Attack"
+Title = "Burst Attack Cooldown --"
+metadata/_custom_type_script = "uid://bfalrm4ls11yw"

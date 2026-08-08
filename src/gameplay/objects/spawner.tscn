@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0p3j3hdtbfs3"]
+
+[ext_resource type="Script" uid="uid://hh8v2u11w67t" path="res://src/gameplay/objects/Spawner.cs" id="1_nm8gx"]
+
+[node name="Spawner" type="Node2D" unique_id=1065241475 node_paths=PackedStringArray("SpawnPos")]
+script = ExtResource("1_nm8gx")
+SpawnPos = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=826010769]

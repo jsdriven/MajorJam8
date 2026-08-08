@@ -1,0 +1,8 @@
+{"Cost":5,"Description":"Increase Max Health.","Level":1,"Parent":"/root/SceneManager/GUI/level_up_v2/VBoxContainer/StatTraitContainer","Trait":"MaxHealth"}
+{"Cost":10,"Description":"Restore 10 Health.","Level":1,"Parent":"/root/SceneManager/GUI/level_up_v2/VBoxContainer/StatTraitContainer","Trait":"Health"}
+{"Cost":5,"Description":"Increase XP Gain.","Level":1,"Parent":"/root/SceneManager/GUI/level_up_v2/VBoxContainer/StatTraitContainer","Trait":"XPGain"}
+{"Cost":5,"Description":"Increase Scrap Gain.","Level":1,"Parent":"/root/SceneManager/GUI/level_up_v2/VBoxContainer/StatTraitContainer","Trait":"ScrapGain"}
+{"Cost":5,"Description":"Increase base Attack Damage.","Level":1,"Parent":"VBoxContainer/AttackTraitContainer","Trait":"AttackDamage"}
+{"Cost":5,"Description":"Increase rate of fire.","Level":1,"Parent":"VBoxContainer/AttackTraitContainer","Trait":"AttackSpeed"}
+{"Cost":5,"Description":"Apply damage over time on hit.","Level":1,"Parent":"VBoxContainer/AttackTraitContainer","Trait":"Poison"}
+{"Cost":10,"Description":"Slow Down Enemies on hit.","Level":2,"Parent":"VBoxContainer/AttackTraitContainer","Trait":"EnemySlow"}

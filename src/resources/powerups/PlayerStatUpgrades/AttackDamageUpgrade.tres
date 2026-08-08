@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerStatUpgrade" format=3 uid="uid://dpgf8iep1rwj6"]
+
+[ext_resource type="Script" uid="uid://bqjtnosg0chdb" path="res://src/resources/powerups/PlayerStatUpgrade.cs" id="1_itlrw"]
+
+[resource]
+script = ExtResource("1_itlrw")
+StatName = "AttackDamage"
+ChangeAmount = 1.0
+Description = "Increase Attack Damage"
+Title = "AttackDamage++"
+metadata/_custom_type_script = "uid://bqjtnosg0chdb"

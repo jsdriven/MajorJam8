@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemySlow" format=3 uid="uid://d1e7rky84x33p"]
+
+[ext_resource type="Script" uid="uid://cgfj45u5jcccc" path="res://src/resources/ProjectileModifiers/EnemySlow.cs" id="1_lgi86"]
+
+[resource]
+script = ExtResource("1_lgi86")
+ProjModifierName = "Slow"
+metadata/_custom_type_script = "uid://cgfj45u5jcccc"

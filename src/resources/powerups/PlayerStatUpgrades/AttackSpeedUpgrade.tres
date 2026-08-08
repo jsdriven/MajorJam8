@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlayerStatUpgrade" format=3 uid="uid://41tln7ygxsmi"]
+
+[ext_resource type="Script" uid="uid://bqjtnosg0chdb" path="res://src/resources/powerups/PlayerStatUpgrade.cs" id="1_lv6dr"]
+
+[resource]
+script = ExtResource("1_lv6dr")
+StatName = "AttackSpeed"
+ChangeAmount = 0.1
+Description = "Increase Attack Speed"
+Title = "AttackSpeed++"
+Color = Color(0.81622946, 0.8610168, 0.33105364, 1)
+metadata/_custom_type_script = "uid://bqjtnosg0chdb"

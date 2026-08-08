@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Poison" format=3 uid="uid://bmn8mc4mpylgg"]
+
+[ext_resource type="Script" uid="uid://shshkhjtoe0s" path="res://src/resources/ProjectileModifiers/Poison.cs" id="1_lnfae"]
+
+[resource]
+script = ExtResource("1_lnfae")
+poisonDuration = 4.0
+ProjModifierName = "Poison"
+metadata/_custom_type_script = "uid://shshkhjtoe0s"
